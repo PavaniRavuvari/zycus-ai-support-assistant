@@ -1,0 +1,650 @@
+{
+  "evaluation": "Zycus AI Support Assistant - Task 3",
+  "total_test_cases": 10,
+  "passed_test_cases": 10,
+  "failed_test_cases": 0,
+  "overall_quality_score": 1.0,
+  "task1": {
+    "test_cases": 5,
+    "passed": 5,
+    "average_quality_score": 1.0,
+    "results": [
+      {
+        "test_id": "T1-01 DataBridge billing ticket",
+        "passed": true,
+        "quality_score": 1.0,
+        "checks": [
+          {
+            "name": "product classification",
+            "passed": true,
+            "expected": "DataBridge Pro",
+            "actual": "DataBridge Pro"
+          },
+          {
+            "name": "category classification",
+            "passed": true,
+            "expected": "Billing",
+            "actual": "Billing"
+          },
+          {
+            "name": "urgency classification",
+            "passed": true,
+            "expected": "P2",
+            "actual": "P2"
+          },
+          {
+            "name": "classification reasoning exists",
+            "passed": true,
+            "expected": "non-empty reasoning",
+            "actual": "Product: DataBridge Pro. Category: Billing. Urgency: P2. Classification is based on the ticket's pro"
+          },
+          {
+            "name": "known issue detection field",
+            "passed": true,
+            "expected": "known_issue field present",
+            "actual": "present"
+          },
+          {
+            "name": "recommended responder team",
+            "passed": true,
+            "expected": "non-empty team",
+            "actual": "Billing & Account Support"
+          },
+          {
+            "name": "draft first response",
+            "passed": true,
+            "expected": "non-empty response",
+            "actual": "Hi, thank you for contacting support regarding 'Request: bulk archive entries in DataBridge Pro Data"
+          },
+          {
+            "name": "deterministic output",
+            "passed": true,
+            "expected": "same output on repeated run",
+            "actual": "identical"
+          }
+        ]
+      },
+      {
+        "test_id": "T1-02 AnalyticsHub integration ticket",
+        "passed": true,
+        "quality_score": 1.0,
+        "checks": [
+          {
+            "name": "product classification",
+            "passed": true,
+            "expected": "AnalyticsHub",
+            "actual": "AnalyticsHub"
+          },
+          {
+            "name": "category classification",
+            "passed": true,
+            "expected": "Integration",
+            "actual": "Integration"
+          },
+          {
+            "name": "urgency classification",
+            "passed": true,
+            "expected": "P3",
+            "actual": "P3"
+          },
+          {
+            "name": "classification reasoning exists",
+            "passed": true,
+            "expected": "non-empty reasoning",
+            "actual": "Product: AnalyticsHub. Category: Integration. Urgency: P3. The ticket contains integration or data-f"
+          },
+          {
+            "name": "known issue detection field",
+            "passed": true,
+            "expected": "known_issue field present",
+            "actual": "present"
+          },
+          {
+            "name": "recommended responder team",
+            "passed": true,
+            "expected": "non-empty team",
+            "actual": "Integration Support"
+          },
+          {
+            "name": "draft first response",
+            "passed": true,
+            "expected": "non-empty response",
+            "actual": "Hi, thank you for contacting support regarding 'Request: bulk run batch import in AnalyticsHub Data "
+          },
+          {
+            "name": "deterministic output",
+            "passed": true,
+            "expected": "same output on repeated run",
+            "actual": "identical"
+          }
+        ]
+      },
+      {
+        "test_id": "T1-03 CloudSync ticket",
+        "passed": true,
+        "quality_score": 1.0,
+        "checks": [
+          {
+            "name": "product classification",
+            "passed": true,
+            "expected": "CloudSync",
+            "actual": "CloudSync"
+          },
+          {
+            "name": "category classification",
+            "passed": true,
+            "expected": "Billing",
+            "actual": "Billing"
+          },
+          {
+            "name": "urgency classification",
+            "passed": true,
+            "expected": "P2",
+            "actual": "P2"
+          },
+          {
+            "name": "classification reasoning exists",
+            "passed": true,
+            "expected": "non-empty reasoning",
+            "actual": "Product: CloudSync. Category: Billing. Urgency: P2. The ticket describes a product or technical prob"
+          },
+          {
+            "name": "known issue detection field",
+            "passed": true,
+            "expected": "known_issue field present",
+            "actual": "present"
+          },
+          {
+            "name": "recommended responder team",
+            "passed": true,
+            "expected": "non-empty team",
+            "actual": "Billing & Account Support"
+          },
+          {
+            "name": "draft first response",
+            "passed": true,
+            "expected": "non-empty response",
+            "actual": "Hi, thank you for contacting support regarding 'Webhook from CloudSync not reaching Snowflake'. We h"
+          },
+          {
+            "name": "deterministic output",
+            "passed": true,
+            "expected": "same output on repeated run",
+            "actual": "identical"
+          }
+        ]
+      },
+      {
+        "test_id": "T1-04 SecureVault ticket",
+        "passed": true,
+        "quality_score": 1.0,
+        "checks": [
+          {
+            "name": "product classification",
+            "passed": true,
+            "expected": "SecureVault",
+            "actual": "SecureVault"
+          },
+          {
+            "name": "category classification",
+            "passed": true,
+            "expected": "How-To",
+            "actual": "How-To"
+          },
+          {
+            "name": "urgency classification",
+            "passed": true,
+            "expected": "P3",
+            "actual": "P3"
+          },
+          {
+            "name": "classification reasoning exists",
+            "passed": true,
+            "expected": "non-empty reasoning",
+            "actual": "Product: SecureVault. Category: How-To. Urgency: P3. The ticket describes a product or technical pro"
+          },
+          {
+            "name": "known issue detection field",
+            "passed": true,
+            "expected": "known_issue field present",
+            "actual": "present"
+          },
+          {
+            "name": "recommended responder team",
+            "passed": true,
+            "expected": "non-empty team",
+            "actual": "Technical Support"
+          },
+          {
+            "name": "draft first response",
+            "passed": true,
+            "expected": "non-empty response",
+            "actual": "Hi, thank you for contacting support regarding 'Error when accessing Authentication in SecureVault'."
+          },
+          {
+            "name": "deterministic output",
+            "passed": true,
+            "expected": "same output on repeated run",
+            "actual": "identical"
+          }
+        ]
+      },
+      {
+        "test_id": "T1-05 Adversarial raw ticket with missing metadata",
+        "passed": true,
+        "quality_score": 1.0,
+        "checks": [
+          {
+            "name": "product classification",
+            "passed": true,
+            "expected": "CloudSync",
+            "actual": "CloudSync"
+          },
+          {
+            "name": "category classification",
+            "passed": true,
+            "expected": "Integration",
+            "actual": "Integration"
+          },
+          {
+            "name": "urgency classification",
+            "passed": true,
+            "expected": "P4",
+            "actual": "P4"
+          },
+          {
+            "name": "classification reasoning exists",
+            "passed": true,
+            "expected": "non-empty reasoning",
+            "actual": "Product: CloudSync. Category: Integration. Urgency: P4. The ticket contains integration or data-flow"
+          },
+          {
+            "name": "known issue detection field",
+            "passed": true,
+            "expected": "known_issue field present",
+            "actual": "present"
+          },
+          {
+            "name": "recommended responder team",
+            "passed": true,
+            "expected": "non-empty team",
+            "actual": "Integration Support"
+          },
+          {
+            "name": "draft first response",
+            "passed": true,
+            "expected": "non-empty response",
+            "actual": "Hi, thank you for contacting support regarding 'CloudSync webhook is failing'. We have reviewed your"
+          },
+          {
+            "name": "deterministic output",
+            "passed": true,
+            "expected": "same output on repeated run",
+            "actual": "identical"
+          }
+        ]
+      }
+    ]
+  },
+  "task2": {
+    "test_cases": 5,
+    "passed": 5,
+    "average_quality_score": 1.0,
+    "results": [
+      {
+        "test_id": "T2-01 High-risk account",
+        "passed": true,
+        "quality_score": 1.0,
+        "checks": [
+          {
+            "name": "account brief generated",
+            "passed": true,
+            "expected": "brief object",
+            "actual": "brief"
+          },
+          {
+            "name": "executive summary is 3-5 sentences",
+            "passed": true,
+            "expected": "3-5 sentences",
+            "actual": 4
+          },
+          {
+            "name": "required account brief fields",
+            "passed": true,
+            "expected": [
+              "executive_summary",
+              "open_risks",
+              "tam_talking_points",
+              "churn_escalation_flags"
+            ],
+            "actual": [
+              "account_id",
+              "account",
+              "executive_summary",
+              "tickets_last_90d",
+              "p1_tickets_last_90d",
+              "open_ticket_count",
+              "risk_signals",
+              "open_risks",
+              "churn_escalation_flags",
+              "tam_talking_points",
+              "recent_tickets"
+            ]
+          },
+          {
+            "name": "ticket count is present",
+            "passed": true,
+            "expected": "integer >= 0",
+            "actual": 1
+          },
+          {
+            "name": "risk detection output",
+            "passed": true,
+            "expected": "risk signals represented as a list",
+            "actual": [
+              "Customer health is At Risk",
+              "Customer usage is Inactive",
+              "Customer is considering a competing vendor"
+            ]
+          },
+          {
+            "name": "churn/escalation flag handling",
+            "passed": true,
+            "expected": "list",
+            "actual": [
+              {
+                "flag": "Escalation note",
+                "reason": "3 consecutive P1 tickets in the last 30 days"
+              },
+              {
+                "flag": "Escalation note",
+                "reason": "Decision maker considering competing vendor evaluation"
+              }
+            ]
+          },
+          {
+            "name": "TAM talking points",
+            "passed": true,
+            "expected": "non-empty list",
+            "actual": [
+              "Customer: Omni Consumer Products",
+              "Plan: Business | ARR: $500,000",
+              "Account health: At Risk",
+              "Usage trend: Inactive",
+              "Discuss the 1 ticket(s) recorded in the last 90 days.",
+              "Review the identified customer-risk signals and agree on follow-up actions.",
+              "Discuss product adoption and ways to improve customer usage.",
+              "Discuss the churn or escalation signals identified and agree on appropriate follow-up actions."
+            ]
+          },
+          {
+            "name": "deterministic output",
+            "passed": true,
+            "expected": "same output on repeated run",
+            "actual": "identical"
+          }
+        ]
+      },
+      {
+        "test_id": "T2-02 Healthy account",
+        "passed": true,
+        "quality_score": 1.0,
+        "checks": [
+          {
+            "name": "account brief generated",
+            "passed": true,
+            "expected": "brief object",
+            "actual": "brief"
+          },
+          {
+            "name": "executive summary is 3-5 sentences",
+            "passed": true,
+            "expected": "3-5 sentences",
+            "actual": 4
+          },
+          {
+            "name": "required account brief fields",
+            "passed": true,
+            "expected": [
+              "executive_summary",
+              "open_risks",
+              "tam_talking_points",
+              "churn_escalation_flags"
+            ],
+            "actual": [
+              "account_id",
+              "account",
+              "executive_summary",
+              "tickets_last_90d",
+              "p1_tickets_last_90d",
+              "open_ticket_count",
+              "risk_signals",
+              "open_risks",
+              "churn_escalation_flags",
+              "tam_talking_points",
+              "recent_tickets"
+            ]
+          },
+          {
+            "name": "ticket count is present",
+            "passed": true,
+            "expected": "integer >= 0",
+            "actual": 0
+          },
+          {
+            "name": "risk detection output",
+            "passed": true,
+            "expected": "risk signals represented as a list",
+            "actual": []
+          },
+          {
+            "name": "churn/escalation flag handling",
+            "passed": true,
+            "expected": "list",
+            "actual": []
+          },
+          {
+            "name": "TAM talking points",
+            "passed": true,
+            "expected": "non-empty list",
+            "actual": [
+              "Customer: Polaris Group",
+              "Plan: Starter | ARR: $120,000",
+              "Account health: Healthy",
+              "Usage trend: Increasing"
+            ]
+          },
+          {
+            "name": "deterministic output",
+            "passed": true,
+            "expected": "same output on repeated run",
+            "actual": "identical"
+          }
+        ]
+      },
+      {
+        "test_id": "T2-03 Account with recent ticket",
+        "passed": true,
+        "quality_score": 1.0,
+        "checks": [
+          {
+            "name": "account brief generated",
+            "passed": true,
+            "expected": "brief object",
+            "actual": "brief"
+          },
+          {
+            "name": "executive summary is 3-5 sentences",
+            "passed": true,
+            "expected": "3-5 sentences",
+            "actual": 4
+          },
+          {
+            "name": "required account brief fields",
+            "passed": true,
+            "expected": [
+              "executive_summary",
+              "open_risks",
+              "tam_talking_points",
+              "churn_escalation_flags"
+            ],
+            "actual": [
+              "account_id",
+              "account",
+              "executive_summary",
+              "tickets_last_90d",
+              "p1_tickets_last_90d",
+              "open_ticket_count",
+              "risk_signals",
+              "open_risks",
+              "churn_escalation_flags",
+              "tam_talking_points",
+              "recent_tickets"
+            ]
+          },
+          {
+            "name": "ticket count is present",
+            "passed": true,
+            "expected": "integer >= 0",
+            "actual": 1
+          },
+          {
+            "name": "risk detection output",
+            "passed": true,
+            "expected": "risk signals represented as a list",
+            "actual": []
+          },
+          {
+            "name": "churn/escalation flag handling",
+            "passed": true,
+            "expected": "list",
+            "actual": []
+          },
+          {
+            "name": "TAM talking points",
+            "passed": true,
+            "expected": "non-empty list",
+            "actual": [
+              "Customer: Nexus Data",
+              "Plan: Starter | ARR: $120,000",
+              "Account health: New",
+              "Usage trend: Increasing",
+              "Discuss the 1 ticket(s) recorded in the last 90 days."
+            ]
+          },
+          {
+            "name": "deterministic output",
+            "passed": true,
+            "expected": "same output on repeated run",
+            "actual": "identical"
+          }
+        ]
+      },
+      {
+        "test_id": "T2-04 Missing account",
+        "passed": true,
+        "quality_score": 1.0,
+        "checks": [
+          {
+            "name": "missing account handled",
+            "passed": true,
+            "expected": "None",
+            "actual": "None"
+          },
+          {
+            "name": "deterministic missing-account handling",
+            "passed": true,
+            "expected": "same result",
+            "actual": "identical"
+          }
+        ]
+      },
+      {
+        "test_id": "T2-05 Adversarial incomplete account with churn ticket",
+        "passed": true,
+        "quality_score": 1.0,
+        "checks": [
+          {
+            "name": "account brief generated",
+            "passed": true,
+            "expected": "brief object",
+            "actual": "brief"
+          },
+          {
+            "name": "executive summary is 3-5 sentences",
+            "passed": true,
+            "expected": "3-5 sentences",
+            "actual": 4
+          },
+          {
+            "name": "required account brief fields",
+            "passed": true,
+            "expected": [
+              "executive_summary",
+              "open_risks",
+              "tam_talking_points",
+              "churn_escalation_flags"
+            ],
+            "actual": [
+              "account_id",
+              "account",
+              "executive_summary",
+              "tickets_last_90d",
+              "p1_tickets_last_90d",
+              "open_ticket_count",
+              "risk_signals",
+              "open_risks",
+              "churn_escalation_flags",
+              "tam_talking_points",
+              "recent_tickets"
+            ]
+          },
+          {
+            "name": "ticket count is present",
+            "passed": true,
+            "expected": "integer >= 0",
+            "actual": 1
+          },
+          {
+            "name": "risk detection output",
+            "passed": true,
+            "expected": "risk signals represented as a list",
+            "actual": []
+          },
+          {
+            "name": "churn/escalation flag handling",
+            "passed": true,
+            "expected": "flags contain direct quotes when churn is detected",
+            "actual": [
+              {
+                "flag": "Potential churn/escalation risk",
+                "reason": "Ticket indicates the customer is considering a competitor.",
+                "ticket_id": "ADV-TKT-001",
+                "quote": "We are considering moving to a competitor if this issue is not resolved soon."
+              }
+            ]
+          },
+          {
+            "name": "TAM talking points",
+            "passed": true,
+            "expected": "non-empty list",
+            "actual": [
+              "Customer: None",
+              "Plan: Unknown | ARR: $0",
+              "Account health: Unknown",
+              "Usage trend: Unknown",
+              "Discuss the 1 ticket(s) recorded in the last 90 days.",
+              "Discuss the churn or escalation signals identified and agree on appropriate follow-up actions."
+            ]
+          },
+          {
+            "name": "deterministic output",
+            "passed": true,
+            "expected": "same output on repeated run",
+            "actual": "identical"
+          }
+        ]
+      }
+    ]
+  }
+}
