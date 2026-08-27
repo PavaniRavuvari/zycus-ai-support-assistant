@@ -2,7 +2,7 @@
 
 An AI-assisted support operations system developed for the **US Delivery Internship Technical Task Round**.
 
-The solution automates support ticket triage, knowledge-base retrieval, customer context analysis, churn/escalation detection, first-response drafting, and automated evaluation of the implemented workflows.
+The solution automates support ticket triage, knowledge-base retrieval, customer context analysis, churn and escalation detection, first-response drafting, and systematic evaluation of the implemented workflows.
 
 ---
 
@@ -49,9 +49,15 @@ For each ticket, the system:
 8. Generates a **draft first response**
 9. Handles raw or incomplete ticket inputs
 
-## Example Output
+## Sample Run — Task 1
 
-```text
+Run:
+
+```bash
+python -m app.main
+
+Example output:
+
 Product: CloudSync
 Category: Integration
 Urgency: P2
@@ -73,15 +79,6 @@ Task 2 — Customer Context & Churn Analysis
 
 The customer-context pipeline enriches support workflows with account-level information and identifies potential customer-risk signals.
 
-## Sample Run — Task 2
-
-The customer context and risk analysis workflow can be demonstrated using the provided synthetic account data.
-
-Run:
-
-```bash
-python -m app.main
-
 Capabilities
 
 The system can:
@@ -99,6 +96,38 @@ Generate an executive account summary
 Identify open risks and flagged issues
 Generate recommended TAM talking points
 Handle missing account records gracefully
+Sample Run — Task 2
+
+Run:
+
+python -m app.main
+
+Example account analysis:
+
+Account ID: ACC-3336
+Company: Omni Consumer Products
+Plan: Business
+ARR: $500,000
+Health: At Risk
+Usage Trend: Inactive
+
+Risk Signals:
+- Customer health is At Risk
+- Customer usage is Inactive
+- Customer is considering a competing vendor
+
+Churn / Escalation Flags:
+- Escalation note: 3 consecutive P1 tickets in the last 30 days
+- Escalation note: Decision maker considering competing vendor evaluation
+
+Recommended TAM Talking Points:
+- Review recent ticket activity
+- Review customer-risk signals and follow-up actions
+- Discuss product adoption and customer usage
+- Discuss identified churn/escalation signals
+
+The system also handles missing account records gracefully without crashing.
+
 Risk Signals
 
 The system can identify signals such as:
@@ -272,6 +301,7 @@ zycus-ai-support-assistant/
 ├── README.md
 ├── requirements.txt
 ├── verify_dataset.py
+├── .env.example
 └── .gitignore
 Data Handling
 
@@ -312,6 +342,16 @@ python -m app.evaluation
 The evaluation harness executes the complete test suite and generates:
 
 evaluation_report.json
+Environment Variables
+
+The repository includes an .env.example file showing the required environment variable format without exposing real credentials.
+
+Example:
+
+OPENAI_API_KEY=your_api_key_here
+
+Never commit real API keys or secrets to the repository.
+
 Key Design Principles
 1. Deterministic and Reproducible
 
@@ -367,6 +407,7 @@ README.md	Project overview, architecture, setup, and usage
 DATA_SCHEMA.md	Dataset schema documentation
 DESIGN_NOTE.md	Production design considerations
 evaluation_report.json	Automated evaluation results
+.env.example	Example environment variable configuration
 requirements.txt	Python dependencies
 Submission Summary
 
