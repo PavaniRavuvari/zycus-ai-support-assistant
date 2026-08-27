@@ -73,6 +73,15 @@ Task 2 — Customer Context & Churn Analysis
 
 The customer-context pipeline enriches support workflows with account-level information and identifies potential customer-risk signals.
 
+## Sample Run — Task 2
+
+The customer context and risk analysis workflow can be demonstrated using the provided synthetic account data.
+
+Run:
+
+```bash
+python -m app.main
+
 Capabilities
 
 The system can:
