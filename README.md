@@ -1,17 +1,242 @@
-# US Delivery Internship — Starter Dataset
+# Zycus AI Support Assistant
 
-This repository contains the mock dataset for the **US Delivery Internship Technical Task Round**.  
-Candidates should use this data exclusively for their submissions.
+An AI-assisted support operations system developed for the **US Delivery Internship Technical Task Round**.
+
+The solution automates support ticket triage, knowledge-base retrieval, customer context analysis, churn/escalation detection, first-response drafting, and automated evaluation of the implemented workflows.
 
 ---
 
-## Repository Structure
+## Overview
 
-```
-starter-repo/
+The **Zycus AI Support Assistant** is designed to help support and account teams process customer issues consistently and efficiently.
+
+The system combines:
+
+- Rule-based ticket classification
+- Knowledge-base retrieval
+- Customer/account context enrichment
+- Customer-risk signal detection
+- Churn and escalation analysis
+- Automated first-response drafting
+- Evaluation and regression testing
+- Production-readiness considerations
+
+The implementation uses the provided synthetic dataset containing:
+
+- **500 support tickets**
+- **50 customer accounts**
+- **46 knowledge-base chunks**
+
+All data supplied for the task is synthetic.
+
+---
+
+# Task 1 — AI Support Ticket Triage
+
+The ticket triage pipeline analyzes incoming support tickets and produces a structured support recommendation.
+
+## Capabilities
+
+For each ticket, the system:
+
+1. Identifies the **product**
+2. Classifies the **issue category**
+3. Determines the **urgency**
+4. Provides **classification reasoning**
+5. Searches the knowledge base for relevant information
+6. Identifies a **known issue** when applicable
+7. Recommends the appropriate **responder team**
+8. Generates a **draft first response**
+9. Handles raw or incomplete ticket inputs
+
+## Example
+
+```text
+Product: CloudSync
+Category: Integration
+Urgency: P2
+
+Recommended Responder Team:
+Integration Support
+
+Known Issue:
+cloudsync.md | Integrations
+
+Draft First Response:
+Hi, thank you for contacting support regarding
+'CloudSync webhook is failing'. We have reviewed
+your request and routed it to Integration Support.
+
+Task 2 — Customer Context & Churn Analysis
+
+The customer-context pipeline enriches support workflows with account-level information and identifies potential customer-risk signals.
+
+Capabilities
+
+The system can:
+
+Retrieve customer account information
+Retrieve ticket history
+Identify tickets from the most recent 90-day period
+Count recent P1 tickets
+Count currently open tickets
+Detect account health signals
+Detect declining or inactive usage
+Identify competitor/churn signals
+Identify cancellation and escalation language
+Generate an executive account summary
+Identify open risks and flagged issues
+Generate recommended TAM talking points
+Handle missing account records gracefully
+Risk Signals
+
+The system can identify signals such as:
+
+At-risk account health
+Churning account status
+Declining usage
+Inactive usage
+Competing vendor evaluation
+Churn-related language
+Possible cancellation
+Customer frustration
+Response-time concerns
+Customer champion departure
+Churn & Escalation Handling
+
+Account-level escalation notes and ticket-level churn/escalation language are handled separately.
+
+When a ticket contains potential churn or escalation language, the system records:
+
+The type of risk
+The reason for the flag
+The ticket ID
+A direct quote from the ticket as supporting evidence
+
+This makes the risk detection more explainable and auditable.
+
+Task 3 — Evaluation Harness
+
+A dedicated evaluation harness is implemented to systematically test both Task 1 and Task 2.
+
+The evaluation framework provides:
+
+Multiple test cases for each task
+Expected outputs and acceptance criteria
+Rule-based validation
+Pass/fail results
+Quality scores between 0 and 1
+Adversarial test cases
+Regression testing
+JSON evaluation reporting
+Evaluation Coverage
+Task 1
+
+Five test cases are included covering different ticket scenarios and an adversarial raw ticket with incomplete metadata.
+
+Task 2
+
+Five test cases are included covering different account-risk scenarios, missing accounts, recent ticket activity, and an adversarial incomplete-account scenario.
+
+Evaluation Result
+
+The current evaluation suite reports:
+
+Total tests: 10
+Passed: 10
+Failed: 0
+Overall quality score: 1.00
+
+Task 1: 5/5 passed | average score = 1.00
+Task 2: 5/5 passed | average score = 1.00
+
+The detailed evaluation results are stored in:
+
+evaluation_report.json
+
+Run the evaluation with:
+
+python -m app.evaluation
+Task 4 — Production Design Note
+
+Production considerations are documented in:
+
+DESIGN_NOTE.md
+
+The design note covers all four required areas:
+
+Failure Modes
+
+Identifies the top production failure scenarios, how they could be detected, and appropriate mitigation strategies.
+
+Latency vs Quality
+
+Documents a concrete trade-off between response speed and output quality and explains what would change if latency became the primary constraint.
+
+Data Sensitivity
+
+Explains how the system handles customer and ticket information that may contain sensitive data and how unnecessary exposure to external APIs can be avoided.
+
+Scaling
+
+Discusses how the solution would behave with increased ticket volume, what could become a bottleneck first, and possible scaling approaches.
+
+Architecture
+
+The main processing flow is:
+
+                   ┌─────────────────┐
+                   │  Support Ticket │
+                   └────────┬────────┘
+                            │
+                            ▼
+                   ┌─────────────────┐
+                   │  Ticket Triage  │
+                   │  Classification │
+                   └────────┬────────┘
+                            │
+              ┌─────────────┴─────────────┐
+              │                           │
+              ▼                           ▼
+     ┌─────────────────┐         ┌─────────────────┐
+     │  Knowledge Base │         │ Customer Context│
+     │    Retrieval    │         │   & Risk        │
+     └────────┬────────┘         └────────┬────────┘
+              │                           │
+              └─────────────┬─────────────┘
+                            │
+                            ▼
+                   ┌─────────────────┐
+                   │ Support / TAM   │
+                   │ Recommendations │
+                   └────────┬────────┘
+                            │
+                            ▼
+                   ┌─────────────────┐
+                   │ Draft Response  │
+                   │ & Account Brief │
+                   └─────────────────┘
+
+The evaluation harness runs independently against the Task 1 and Task 2 workflows to verify expected behavior and detect regressions.
+
+Project Structure
+zycus-ai-support-assistant/
+│
+├── app/
+│   ├── __init__.py
+│   ├── main.py
+│   ├── triage.py
+│   ├── kb_retriever.py
+│   ├── customer_context.py
+│   ├── account_health.py
+│   ├── account_brief.py
+│   ├── data_loader.py
+│   └── evaluation.py
+│
 ├── data/
-│   ├── tickets.json          # 500 synthetic support tickets
-│   └── accounts.json         # 50 synthetic customer account summaries
+│   ├── tickets.json
+│   └── accounts.json
+│
 ├── knowledge-base/
 │   ├── products/
 │   │   ├── databridge-pro.md
@@ -19,101 +244,137 @@ starter-repo/
 │   │   ├── analyticshub.md
 │   │   ├── securevault.md
 │   │   └── workflowengine.md
+│   │
 │   ├── troubleshooting/
 │   │   ├── authentication-sso.md
 │   │   └── performance-and-integrations.md
+│   │
 │   ├── billing/
 │   │   └── billing-and-plans.md
+│   │
 │   └── onboarding/
 │       └── onboarding-guide.md
-└── DATA_SCHEMA.md            # Field-level schema documentation
-```
+│
+├── evaluation_report.json
+├── DESIGN_NOTE.md
+├── DATA_SCHEMA.md
+├── README.md
+├── requirements.txt
+├── verify_dataset.py
+└── .gitignore
+Data Handling
 
----
+The project uses the synthetic dataset supplied for the technical task.
 
-## Data Description
+The dataset contains:
 
-### `data/tickets.json`
+500 support tickets
+50 customer accounts
+Knowledge-base documentation
 
-500 synthetic support tickets submitted by fictitious enterprise customers. Each ticket represents a realistic interaction between a customer and the technical support team.
+The implementation does not assume that every ticket has a corresponding account record.
 
-**Key fields:**
+Missing account IDs are handled gracefully instead of causing the application to fail.
 
-| Field | Type | Description |
-|-------|------|-------------|
-| `ticket_id` | string | Unique ticket identifier (e.g., `TKT-10042`) |
-| `account_id` | string | Links to an account in `accounts.json` |
-| `company` | string | Customer company name |
-| `subject` | string | Ticket subject line |
-| `body` | string | Full ticket body text |
-| `product` | string | Product the ticket relates to |
-| `product_area` | string | Module within the product |
-| `category` | string | Issue type: Bug, Feature Request, How-To, Performance, Billing, Integration, Onboarding, Data Loss |
-| `urgency` | string | P1 (critical) to P4 (low) |
-| `status` | string | Open, In Progress, Pending Customer, Resolved, Closed |
-| `plan_tier` | string | Starter, Professional, Business, Enterprise |
-| `assigned_agent` | string | Support agent name |
-| `created_at` | ISO 8601 | Ticket creation timestamp |
-| `updated_at` | ISO 8601 | Last update timestamp |
-| `tags` | array | Free-form tags |
-| `channel` | string | Submission channel: email, portal, chat, phone |
-| `satisfaction_score` | int\|null | CSAT score 1–5, or null if not submitted |
+The supplied dataset also contains intentionally ambiguous ticket information to test edge-case handling.
 
-See [DATA_SCHEMA.md](DATA_SCHEMA.md) for full schema with examples.
+Running the Project
+1. Install Dependencies
+pip install -r requirements.txt
+2. Verify the Dataset
+python verify_dataset.py
+3. Run the Main Application
+python -m app.main
 
----
+The main application demonstrates:
 
-### `data/accounts.json`
+Ticket triage
+Knowledge-base retrieval
+Customer context
+Customer risk analysis
+Raw ticket handling
+Account briefing
+Churn/escalation validation
+4. Run the Evaluation Harness
+python -m app.evaluation
 
-50 synthetic customer account summaries, each representing a fictional enterprise customer's relationship with the platform.
+The evaluation harness executes the complete test suite and generates:
 
-**Key fields:**
+evaluation_report.json
+Key Design Principles
+1. Deterministic and Reproducible
 
-| Field | Type | Description |
-|-------|------|-------------|
-| `account_id` | string | Unique account identifier |
-| `company` | string | Company name |
-| `tam` | string | Assigned Technical Account Manager |
-| `plan_tier` | string | Current plan |
-| `arr_usd` | int | Annual recurring revenue in USD |
-| `seats_licensed` | int | Number of licensed seats |
-| `seats_active` | int | Seats with activity in last 30 days |
-| `products` | array | Products in use |
-| `health_status` | string | Healthy, At Risk, Churning, or New |
-| `usage_trend` | string | Increasing, Stable, Declining, or Inactive |
-| `open_tickets` | int | Currently open support tickets |
-| `p1_tickets_last_30d` | int | P1 tickets in last 30 days |
-| `renewal_date` | YYYY-MM-DD | Contract renewal date |
-| `last_qbr_date` | YYYY-MM-DD | Date of last Quarterly Business Review |
-| `escalation_notes` | array | Free-text escalation observations |
-| `nps_score` | int\|null | Net Promoter Score 1–10, or null |
-| `primary_contact` | object | `name` and `title` of main contact |
-| `integrations_active` | array | Active third-party integrations |
-| `region` | string | Geographic region |
-| `industry` | string | Customer industry vertical |
+The implementation uses deterministic processing so that the same input produces consistent results and can be reliably evaluated.
 
----
+2. Graceful Handling of Incomplete Data
 
-### `knowledge-base/`
+Missing account records and incomplete ticket metadata are handled without crashing the application.
 
-Markdown documentation files representing a product knowledge base. These docs contain:
+3. Explainable Classification
 
-- Product feature descriptions and configuration references
-- Common error codes and their meanings
-- Step-by-step troubleshooting guides
-- Plan limits and pricing information
-- Onboarding checklists and training paths
+Ticket classifications include reasoning so support teams can understand why a product, category, or urgency was selected.
 
-Candidates should use these docs as the retrieval corpus for knowledge-base lookup features.
+4. Knowledge-Grounded Responses
 
----
+Relevant knowledge-base content is retrieved and used to support the recommended response.
 
-## Usage Notes
+5. Explainable Risk Detection
 
-- All data is **entirely synthetic**. Company names, contact details, and ticket content are fictional.
-- Ticket `account_id` values do not always match an entry in `accounts.json` — this is intentional. Handle missing account lookups gracefully.
-- The `escalation_notes` field in accounts contains plain-text observations. These are designed to test churn-risk signal detection.
-- Some tickets are deliberately ambiguous in category or urgency — this tests edge-case handling.
+Risk signals and churn/escalation flags include supporting information, including direct ticket quotes where applicable.
 
----
+6. Separation of Ticket and Account Risk
 
+Ticket-level churn/escalation language is treated separately from account-level escalation notes to avoid incorrectly attributing account-level concerns to individual tickets.
+
+7. Evaluation-Driven Development
+
+The evaluation harness provides repeatable tests, acceptance criteria, pass/fail results, and quality scores for the implemented workflows.
+
+Technologies
+Python
+JSON-based synthetic datasets
+Markdown knowledge base
+Rule-based classification
+Knowledge-base retrieval
+Customer risk detection
+Automated response drafting
+Automated evaluation and regression testing
+Validation Summary
+
+The current implementation successfully passes the complete evaluation suite:
+
+Area	Result
+Task 1 Evaluation	5/5
+Task 2 Evaluation	5/5
+Total Tests	10
+Tests Passed	10
+Tests Failed	0
+Overall Quality Score	1.00
+Documentation
+File	Purpose
+README.md	Project overview, architecture, setup, and usage
+DATA_SCHEMA.md	Dataset schema documentation
+DESIGN_NOTE.md	Production design considerations
+evaluation_report.json	Automated evaluation results
+requirements.txt	Python dependencies
+Submission Summary
+
+This repository contains the completed implementation for all four technical-task requirements:
+
+Task	Implementation
+Task 1	AI Support Ticket Triage
+Task 2	Customer Context & Churn/Escalation Analysis
+Task 3	Evaluation Harness
+Task 4	Production Design Note
+
+The solution was validated using the provided synthetic dataset and currently achieves a 1.00 overall evaluation quality score with 10/10 tests passing.
+
+Author
+
+Pavani Ravuvari
+
+Developed as part of the Zycus US Delivery Internship Technical Task Round.
+
+Disclaimer
+
+All customer, account, ticket, and company information in the dataset is synthetic and provided solely for the technical task.
