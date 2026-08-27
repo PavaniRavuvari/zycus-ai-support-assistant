@@ -49,7 +49,7 @@ For each ticket, the system:
 8. Generates a **draft first response**
 9. Handles raw or incomplete ticket inputs
 
-## Example
+## Example Output
 
 ```text
 Product: CloudSync
@@ -66,6 +66,8 @@ Draft First Response:
 Hi, thank you for contacting support regarding
 'CloudSync webhook is failing'. We have reviewed
 your request and routed it to Integration Support.
+
+The system also provides classification reasoning and returns relevant knowledge-base matches with retrieval scores.
 
 Task 2 — Customer Context & Churn Analysis
 
@@ -163,7 +165,7 @@ Production considerations are documented in:
 
 DESIGN_NOTE.md
 
-The design note covers all four required areas:
+The design note covers all four required areas.
 
 Failure Modes
 
@@ -200,7 +202,7 @@ The main processing flow is:
               ▼                           ▼
      ┌─────────────────┐         ┌─────────────────┐
      │  Knowledge Base │         │ Customer Context│
-     │    Retrieval    │         │   & Risk        │
+     │    Retrieval    │         │    & Risk       │
      └────────┬────────┘         └────────┬────────┘
               │                           │
               └─────────────┬─────────────┘
