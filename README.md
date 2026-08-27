@@ -74,8 +74,11 @@ Hi, thank you for contacting support regarding
 your request and routed it to Integration Support.
 
 The system also provides classification reasoning and returns relevant knowledge-base matches with retrieval scores.
+```
 
-Task 2 — Customer Context & Churn Analysis
+---
+
+# Task 2 — Customer Context & Churn Analysis
 
 The customer-context pipeline enriches support workflows with account-level information and identifies potential customer-risk signals.
 
@@ -83,19 +86,19 @@ Capabilities
 
 The system can:
 
-Retrieve customer account information
-Retrieve ticket history
-Identify tickets from the most recent 90-day period
-Count recent P1 tickets
-Count currently open tickets
-Detect account health signals
-Detect declining or inactive usage
-Identify competitor/churn signals
-Identify cancellation and escalation language
-Generate an executive account summary
-Identify open risks and flagged issues
-Generate recommended TAM talking points
-Handle missing account records gracefully
+* Retrieve customer account information
+* Retrieve ticket history
+* Identify tickets from the most recent 90-day period
+* Count recent P1 tickets
+* Count currently open tickets
+* Detect account health signals
+* Detect declining or inactive usage
+* Identify competitor/churn signals
+* Identify cancellation and escalation language
+* Generate an executive account summary
+* Identify open risks and flagged issues
+* Generate recommended TAM talking points
+* Handle missing account records gracefully
 Sample Run — Task 2
 
 Run:
@@ -132,17 +135,17 @@ Risk Signals
 
 The system can identify signals such as:
 
-At-risk account health
-Churning account status
-Declining usage
-Inactive usage
-Competing vendor evaluation
-Churn-related language
-Possible cancellation
-Customer frustration
-Response-time concerns
-Customer champion departure
-Churn & Escalation Handling
+* At-risk account health
+* Churning account status
+* Declining usage
+* Inactive usage
+* Competing vendor evaluation
+* Churn-related language
+* Possible cancellation
+* Customer frustration
+* Response-time concerns
+* Customer champion departure
+* Churn & Escalation Handling
 
 Account-level escalation notes and ticket-level churn/escalation language are handled separately.
 
@@ -155,13 +158,13 @@ A direct quote from the ticket as supporting evidence
 
 This makes the risk detection more explainable and auditable.
 
-Task 3 — Evaluation Harness
+# Task 3 — Evaluation Harness
 
 A dedicated evaluation harness is implemented to systematically test both Task 1 and Task 2.
 
 The evaluation framework provides:
 
-Multiple test cases for each task
+* Multiple test cases for each task
 Expected outputs and acceptance criteria
 Rule-based validation
 Pass/fail results
@@ -170,13 +173,14 @@ Adversarial test cases
 Regression testing
 JSON evaluation reporting
 Evaluation Coverage
+
 Task 1
 
-Five test cases are included covering different ticket scenarios and an adversarial raw ticket with incomplete metadata.
+* Five test cases are included covering different ticket scenarios and an adversarial raw ticket with incomplete metadata.
 
 Task 2
 
-Five test cases are included covering different account-risk scenarios, missing accounts, recent ticket activity, and an adversarial incomplete-account scenario.
+* Five test cases are included covering different account-risk scenarios, missing accounts, recent ticket activity, and an adversarial incomplete-account scenario.
 
 Evaluation Result
 
@@ -197,31 +201,32 @@ evaluation_report.json
 Run the evaluation with:
 
 python -m app.evaluation
-Task 4 — Production Design Note
+
+# Task 4 — Production Design Note
 
 Production considerations are documented in:
 
-DESIGN_NOTE.md
+* DESIGN_NOTE.md
 
 The design note covers all four required areas.
 
-Failure Modes
+* Failure Modes
 
 Identifies the top production failure scenarios, how they could be detected, and appropriate mitigation strategies.
 
-Latency vs Quality
+* Latency vs Quality
 
 Documents a concrete trade-off between response speed and output quality and explains what would change if latency became the primary constraint.
 
-Data Sensitivity
+* Data Sensitivity
 
 Explains how the system handles customer and ticket information that may contain sensitive data and how unnecessary exposure to external APIs can be avoided.
 
-Scaling
+* Scaling
 
 Discusses how the solution would behave with increased ticket volume, what could become a bottleneck first, and possible scaling approaches.
 
-Architecture
+## Architecture
 
 The main processing flow is:
 
@@ -259,7 +264,8 @@ The main processing flow is:
 
 The evaluation harness runs independently against the Task 1 and Task 2 workflows to verify expected behavior and detect regressions.
 
-Project Structure
+## Project Structure
+```
 zycus-ai-support-assistant/
 │
 ├── app/
@@ -303,7 +309,8 @@ zycus-ai-support-assistant/
 ├── verify_dataset.py
 ├── .env.example
 └── .gitignore
-Data Handling
+```
+## Data Handling
 
 The project uses the synthetic dataset supplied for the technical task.
 
@@ -319,7 +326,7 @@ Missing account IDs are handled gracefully instead of causing the application to
 
 The supplied dataset also contains intentionally ambiguous ticket information to test edge-case handling.
 
-Running the Project
+## Running the Project
 1. Install Dependencies
 pip install -r requirements.txt
 2. Verify the Dataset
@@ -327,15 +334,16 @@ python verify_dataset.py
 3. Run the Main Application
 python -m app.main
 
-The main application demonstrates:
+  The main application demonstrates:
 
-Ticket triage
-Knowledge-base retrieval
-Customer context
-Customer risk analysis
-Raw ticket handling
-Account briefing
-Churn/escalation validation
+-Ticket triage
+-Knowledge-base retrieval
+-Customer context
+-Customer risk analysis
+-Raw ticket handling
+-Account briefing
+-Churn/escalation validation
+
 4. Run the Evaluation Harness
 python -m app.evaluation
 
@@ -348,6 +356,7 @@ The repository includes an .env.example file showing the required environment va
 
 Example:
 
+```
 OPENAI_API_KEY=your_api_key_here
 
 Never commit real API keys or secrets to the repository.
@@ -380,8 +389,10 @@ Ticket-level churn/escalation language is treated separately from account-level 
 7. Evaluation-Driven Development
 
 The evaluation harness provides repeatable tests, acceptance criteria, pass/fail results, and quality scores for the implemented workflows.
+```
 
-Technologies
+## Technologies
+```
 Python
 JSON-based synthetic datasets
 Markdown knowledge base
@@ -391,10 +402,12 @@ Customer risk detection
 Automated response drafting
 Automated evaluation and regression testing
 Validation Summary
+```
 
 The current implementation successfully passes the complete evaluation suite:
 
 Area	Result
+```
 Task 1 Evaluation	5/5
 Task 2 Evaluation	5/5
 Total Tests	10
@@ -409,15 +422,17 @@ DESIGN_NOTE.md	Production design considerations
 evaluation_report.json	Automated evaluation results
 .env.example	Example environment variable configuration
 requirements.txt	Python dependencies
-Submission Summary
+```
+## Submission Summary
 
 This repository contains the completed implementation for all four technical-task requirements:
 
 Task	Implementation
-Task 1	AI Support Ticket Triage
-Task 2	Customer Context & Churn/Escalation Analysis
-Task 3	Evaluation Harness
-Task 4	Production Design Note
+
+* Task 1	AI Support Ticket Triage
+* Task 2	Customer Context & Churn/Escalation Analysis
+* Task 3	Evaluation Harness
+* Task 4	Production Design Note
 
 The solution was validated using the provided synthetic dataset and currently achieves a 1.00 overall evaluation quality score with 10/10 tests passing.
 
